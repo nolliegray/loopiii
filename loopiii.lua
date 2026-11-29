@@ -706,7 +706,7 @@ local function hw_redraw()
     draw_text(q_strs[t_q.q_idx] .. (t_q.q_idx > 1 and (t_q.q_mod == 2 and "T" or (t_q.q_mod == 3 and "." or "")) or ""), 1, 4)
   elseif act_pg == 5 then
     for t = 1, N_TRK do
-      local tr, lit = trk[t], clamp(ceil((trk[t].raw_max_vel * trk[t].vel_scale) / 12.7), 0, 10)
+      local tr, lit = trk[t], clamp(ceil((trk[t].raw_max_vel * trk[t].vel_scale) / 12.7 - 0.001), 0, 10)
       for i = 1, 10 do grid_led(i, 2 + t, i <= lit and 15 or 1) end
       grid_led(12, 2 + t, tr.spd_m == 1 and 15 or 4); grid_led(13, 2 + t, tr.spd_m == 2 and 15 or 4)
       grid_led(14, 2 + t, tr.spd_m == 3 and 15 or 4); grid_led(16, 2 + t, tr.muted and 0 or 15)
